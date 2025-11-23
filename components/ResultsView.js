@@ -4,22 +4,26 @@ import PaletteSuggestions from './PaletteSuggestions';
 import styles from './ResultsView.module.css';
 
 export default function ResultsView({ data }) {
-    const { colors, fonts, logo } = data;
+    const { colors, fonts, warning } = data;
 
     const copyToClipboard = (text) => {
         navigator.clipboard.writeText(text);
     };
 
+    if ((!colors || colors.length === 0) && (!fonts || fonts.length === 0)) {
+        return (
+            <div className={styles.container}>
+                {warning && <div className={styles.warning}>{warning}</div>}
+                <div className={styles.emptyState}>
+                    <p>Ingen farger eller fonter ble funnet på denne siden.</p>
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div className={styles.container}>
-            {logo && (
-                <section className={styles.section}>
-                    <h2 className={styles.title}>Merkevarelogo</h2>
-                    <div className={styles.logoContainer}>
-                        <img src={logo} alt="Nettside Logo" className={styles.logo} />
-                    </div>
-                </section>
-            )}
+            {warning && <div className={styles.warning}>{warning}</div>}
 
             {colors && colors.length > 0 && (
                 <section className={styles.section}>

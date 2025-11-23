@@ -38,7 +38,7 @@ export default function Home() {
     };
 
     const handleImageColors = (colors) => {
-        setData({ colors, fonts: [], logo: null });
+        setData({ colors, fonts: [] });
         setError('');
     };
 
